@@ -6,10 +6,11 @@ import { Tarjeta } from './components/tarjeta/tarjeta';
 import { Perfil } from './components/perfil/perfil';
 import { Info } from './components/info/info';
 import { Botiga } from './bindings/botiga/botiga';
+import { Inici } from './pages/inici/inici';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Tarjeta, Perfil, Info, Botiga],
+  imports: [RouterOutlet, Tarjeta, Perfil, Info, Botiga, Inici],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
