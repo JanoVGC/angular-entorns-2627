@@ -1,9 +1,10 @@
 import { Component, Output , Input, EventEmitter } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ProducteLab } from '../producte-lab';
 
 @Component({
   selector: 'app-fitxa-producte',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './fitxa-producte.html',
   styleUrl: './fitxa-producte.css',
 })

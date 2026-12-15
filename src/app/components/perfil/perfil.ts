@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink,  } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 interface User {
   id: number;
@@ -10,7 +10,7 @@ interface User {
 
 @Component({
   selector: 'app-perfil',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })

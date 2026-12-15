@@ -1,11 +1,12 @@
 /*Aquest fitxer conté la lògica: propietats, mètodes, getters...*/
 
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Producte } from '../../interfaces/producte';
 
 @Component({
   selector: 'app-tarjeta',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './tarjeta.html',
   styleUrl: './tarjeta.css',
 })
