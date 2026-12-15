@@ -1,5 +1,5 @@
 import { Component, importProvidersFrom, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Producte } from './interfaces/producte'; //PER PODER USAR LA iterface DE TIPUS Producte s'ha d'importar
 import { Producte as ProducteClass } from './producte'; //Importem la classe PRODUCTE ASSIGANT UN ALIAS
 import { Tarjeta } from './components/tarjeta/tarjeta';
@@ -7,15 +7,19 @@ import { Perfil } from './components/perfil/perfil';
 import { Info } from './components/info/info';
 import { Botiga } from './bindings/botiga/botiga';
 import { Inici } from './pages/inici/inici';
+import { ProducteService } from './services/producte-service';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Tarjeta, Perfil, Info, Botiga, Inici],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, Tarjeta, Perfil, Info, Botiga, Inici],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   protected readonly title = signal('angular-entorns-2627');
+
+  protected producteService = inject(ProducteService);
     //OBJECTIU DE LA SESSIÓ 2: Veure la diferència entre JS i TS --> TS = JS + tipus.
     //ELS TIPUS no canvien com funciona el codi --> AJUDEN A DETECTAR ERRORS abans d'executar.
     // " undefined is not a function? " --> AIXÒ ÉS EL QUE VOLEM EVITAR!!!!!

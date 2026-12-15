@@ -1,33 +1,19 @@
-<h2>BINGINGS EN ANGULAR</h2>
+<header class="capçalera">
+  <nav>
+    <a
+      routerLink="/"
+      routerLinkActive="actiu"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Inici</a
+    >
+    <a routerLink="/botiga" routerLinkActive="actiu">Botiga</a>
+    <a routerLink="/botiga/nou" routerLinkActive="actiu">+ Nou Producte</a>
+  </nav>
 
-<!-- INTERPOLACIO: TS -> HTML (text)</p> -->
- <!--PROPERTY BINDING [propietat]="expresio" TS -> HTML (propietat del DOM)-->
- 
- +
+  <span style="color: white">COMPTADOR: {{ producteService.getAll().length }}</span>
 
- <!--
- disabled = "true" -> atribut amb text "true" (sempre deshabilitat)
- [disabled] = "true" -> angular evaluarà el boolean true i asignara aquest boolean a la propietat disabled
 
- 
- 
- -->
 
- <!-- EVENT BINDING: (EVENT) = "sentencia" HTML -> TS M
-  els parentesis diuen a angular: "quan passi el event del DOM sobre X element, executa la sentencia"
-
-  (click) = "afegir(p)" -> click -> crida afegir(p) 
-  (dblclick)
-  (input) - cercador en directe de cada tecla dins d'un input
-  (change) - <select>, checkbox - quan es confirma un canvi
-    (keyup.enter) / (keyup.escape) - en deixar anar una tecla, confirmar/cancel·lar
-    (mouseenter) / (mouseleave) - quan el ratoli entra i surt  
-  
-  -->  
-
-  
-<a routerLink = "/"><span>Botiga</span></a>
-
-<app-inici></app-inici>
+</header>
 
 <router-outlet />

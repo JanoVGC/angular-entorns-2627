@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { Producte } from '../../producte';
 import { ProducteLab,PRODUCTES_LAB } from '../producte-lab';
 import { FitxaProducte } from '../fitxa-producte/fitxa-producte';
-
+import { ProducteService } from '../../services/producte-service';
+import { inject } from '@angular/core';
 @Component({
   selector: 'app-botiga',
   imports: [FitxaProducte],
@@ -12,7 +13,12 @@ import { FitxaProducte } from '../fitxa-producte/fitxa-producte';
 export class Botiga {
 
   title = "Botiga de bindings";
-  productes: ProducteLab[] = PRODUCTES_LAB;
+  private productesService = inject(ProducteService);
+  
+
+  
+   // productes: ProducteLab[] = PRODUCTES_LAB;
+   productes: ProducteLab[] = this.productesService.getAll() as ProducteLab[];
   modeCompacte = false; 
   carret: number[] = [];
   cerca = '';
