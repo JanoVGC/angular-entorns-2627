@@ -4,6 +4,7 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PRODUCTES } from '../../bindings/botiga/data/producte/producte';
 import { Producte } from '../../interfaces/producte';
+import { ProducteService } from '../../services/producte-service';
 
 @Component({
   selector: 'app-nou-producte',
@@ -14,6 +15,7 @@ import { Producte } from '../../interfaces/producte';
 export class NouProducte {
 
   private router = inject(Router);
+  private producteService = inject(ProducteService);
 
   categories = ['Informàtica', 'Perifèrics', 'Pantalles', 'Àudio'];
 
@@ -34,11 +36,16 @@ export class NouProducte {
 
   desar(): void {
     if (this.form.invalid) return;
-
+    this.producteService.afegir(this.form.getRawValue());
+   
+    /* 
     const nouId = Math.max(0, ...PRODUCTES.map(p => p.id)) + 1;
     const nouProducte: Producte = { id: nouId, ...this.form.getRawValue() };
 
     PRODUCTES.push(nouProducte);
+
+    */
+    
     this.form.reset();
     this.router.navigate(['/botiga']);
   }
