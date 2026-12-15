@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { Producte } from '../../interfaces/producte';
 import { PRODUCTES } from '../../bindings/botiga/data/producte/producte';
 import { NgClass } from '@angular/common';
-
+import { ProducteService } from '../../services/producte-service';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-detall-producte',
@@ -14,9 +15,10 @@ import { NgClass } from '@angular/common';
 export class DetallProducte {
 
   @Input() id = '';
+  private producteService = inject(ProducteService);
 
   get producte(): Producte | undefined {
-    return PRODUCTES.find(p => p.id === Number(this.id))
+    return this.producteService.getById(Number(this.id));
   }
 
 }
